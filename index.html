@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etruria Digitale - Digitalizzazione per PMI</title>
+    <style>
+        /* Importa i font da Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+        /* Reset e base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Font per il corpo del testo */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Font per titoli e heading */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .logo,
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+
+        /* Font per codice e dettagli tecnici */
+        .code,
+        .technical,
+        pre,
+        code {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-weight: 400;
+        }
+
+        /* Font per prezzi e call-to-action */
+        .card-price,
+        .cta-button {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Font per navigazione */
+        .nav-links a {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header e navigazione */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: translateY(-2px);
+            color: #00d4ff;
+        }
+
+        .logo-estetics {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-estetics {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        /* Navigazione desktop */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            position: relative;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-links a:hover::before {
+            left: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.2);
+        }
+
+        /* Menu mobile */
+        .mobile-menu {
+            display: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        .hamburger {
+            width: 24px;
+            height: 3px;
+            background: #ffffff;
+            position: relative;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .hamburger::before,
+        .hamburger::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger::before {
+            top: -8px;
+        }
+
+        .hamburger::after {
+            bottom: -8px;
+        }
+
+        /* Animazione hamburger quando attivo */
+        .mobile-menu.active .hamburger {
+            background: transparent;
+        }
+
+        .mobile-menu.active .hamburger::before {
+            top: 0;
+            transform: rotate(45deg);
+            background: #00d4ff;
+        }
+
+        .mobile-menu.active .hamburger::after {
+            bottom: 0;
+            transform: rotate(-45deg);
+            background: #00d4ff;
+        }
+
+        /* Media queries per mobile */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(20px);
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                flex-direction: column;
+                padding: 2rem 0;
+                gap: 0;
+                transform: translateY(-100vh);
+                opacity: 0;
+                transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                pointer-events: none;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .nav-links li {
+                opacity: 0;
+                transform: translateX(-50px);
+                animation: slideInLeft 0.5s ease forwards;
+            }
+
+            .nav-links.active li:nth-child(1) {
+                animation-delay: 0.1s;
+            }
+
+            .nav-links.active li:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .nav-links.active li:nth-child(3) {
+                animation-delay: 0.3s;
+            }
+
+            .nav-links.active li:nth-child(4) {
+                animation-delay: 0.4s;
+            }
+
+            .nav-links.active li:nth-child(5) {
+                animation-delay: 0.5s;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 1rem 2rem;
+                font-size: 1.1rem;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                margin: 0;
+                border-radius: 0;
+                position: relative;
+            }
+
+            .nav-links a::after {
+                content: '';
+                position: absolute;
+                left: 0;
+                bottom: 0;
+                width: 0;
+                height: 2px;
+                background: linear-gradient(90deg, #00d4ff, #0099cc);
+                transition: width 0.3s ease;
+            }
+
+            .nav-links a:hover::after {
+                width: 100%;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+        }
+
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Sezioni principali */
+        .section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        #home {
+            padding-top: 10rem;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: #ffffff;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Cards */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #00d4ff, #0099cc, #00d4ff);
+            border-radius: 18px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: #ffffff;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .card-price {
+            font-size: 1.5rem;
+            color: #00d4ff;
+            margin-top: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Section titles */
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #ffffff 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Portfolio cards */
+        .portfolio-card {
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+        }
+
+        .portfolio-image {
+            height: 200px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .portfolio-content {
+            padding: 1.5rem;
+        }
+
+        .portfolio-tag {
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Team cards */
+        .team-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+        }
+
+        .team-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            overflow: hidden;
+            border: 3px solid #00d4ff;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover .team-avatar {
+            transform: scale(1.1);
+            border-color: #ffffff;
+        }
+
+        .img-profile {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .team-role {
+            color: #00d4ff;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact section */
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 212, 255, 0.1);
+            border-color: #00d4ff;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #ffffff;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: #ffffff;
+        }
+
+        .social-icon:hover {
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .social-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+
+
+</head>
+
+<body>
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">
+                <img class="logo-estetics" src="./assets/logo.png" alt="Etruria Digitale Logo">
+                Etruria Digitale
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#servizi">Siti Web</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contatti">Contatti</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <div class="hamburger"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section" style="background:url(./assets/wallpaper-blue.png)no-repeat center center fixed; 
+        -webkit-background-size: cover;
+        -moz-background-size: cover;
+        -o-background-size: cover;
+        background-size: cover;">
+            <div class="container" style="background-color: #0006;
+  border-radius: 20px;
+  padding: 2rem;">
+                <div class="hero">
+                    <h1>Digitalizziamo il tuo Business</h1>
+                    <p>Aiutiamo le piccole e medie imprese italiane a crescere nel mondo digitale con soluzioni
+                        innovative e costi contenuti</p>
+                    <a href="#servizi" class="cta-button">Scopri i nostri servizi</a>
+
+                    <div class="cards-container">
+                        <div class="card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.9 13.96,13.5 11.76,12.97C9.64,12.44 7,11.78 7,9C7,7.21 8.47,5.69 10.5,5.18V3H13.5V5.18C15.53,5.69 17,7.21 17,9H15C15,7.92 13.63,7 12,7C10.37,7 9,7.92 9,9C9,10.1 10.04,10.5 12.24,11.03C14.36,11.56 17,12.22 17,15C17,16.79 15.53,18.31 13.5,18.82V21H10.5V18.82C8.47,18.31 7,16.79 7,15Z" />
+                                </svg>
+                            </div>
+                            <h3>Siti Web e Grafica</h3>
+                            <p>Creiamo la tua presenza digitale attraverso la costruzione di un sito grafico per
+                                presentare il tuo business online.</p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 1H9V3H13.5L19.5 9M21 11C19.9 11 19 11.9 19 13V16L17 14H11V19H17L19 17V20C19 21.1 19.9 22 21 22S23 21.1 23 20V13C23 11.9 22.1 11 21 11ZM5 11V13H11V11H5ZM9 18H7V20H9V18ZM5 15V17H11V15H5Z" />
+                                </svg>
+                            </div>
+                            <h3>Consulenza Digitale</h3>
+                            <p>Analizziamo il tuo business e creiamo la strategia digitale perfetta per la tua crescita.
+                            </p>
+                        </div>
+
+
+                        <div class="card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.9 13.96,13.5 11.76,12.97C9.64,12.44 7,11.78 7,9C7,7.21 8.47,5.69 10.5,5.18V3H13.5V5.18C15.53,5.69 17,7.21 17,9H15C15,7.92 13.63,7 12,7C10.37,7 9,7.92 9,9C9,10.1 10.04,10.5 12.24,11.03C14.36,11.56 17,12.22 17,15C17,16.79 15.53,18.31 13.5,18.82V21H10.5V18.82C8.47,18.31 7,16.79 7,15Z" />
+                                </svg>
+                            </div>
+                            <h3>Prezzi Accessibili</h3>
+                            <p>Soluzioni digitali professionali a prezzi contenuti, pensate specificatamente per le PMI
+                                italiane.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servizi Section -->
+        <section id="servizi" class="section">
+            <div class="container">
+                <div class="section-content">
+                    <h2 class="section-title">I Nostri Siti Web</h2>
+                    <div class="cards-container">
+                        <div class="card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12,2A3,3 0 0,1 15,5V11A3,3 0 0,1 12,14A3,3 0 0,1 9,11V5A3,3 0 0,1 12,2M19,11C19,14.53 16.39,17.44 13,17.93V21H11V17.93C7.61,17.44 5,14.53 5,11H7A5,5 0 0,0 12,16A5,5 0 0,0 17,11H19Z" />
+                                </svg>
+                            </div>
+                            <h3>Sito Web Basic</h3>
+                            <p>Sito vetrina responsive fino a 3 pagine web, ottimizzato per mobile e motori di ricerca.
+                                Perfetto per iniziare la tua presenza online.</p>
+                            <div class="card-price">€ 29 al mese</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4V6A6,6 0 0,1 18,12A6,6 0 0,1 12,18V20A8,8 0 0,0 20,12A8,8 0 0,0 12,4Z" />
+                                </svg>
+                            </div>
+                            <h3>Sito Web Professional</h3>
+                            <p>Sito completo con blog, gallerie immagini e integrazione social
+                                media e form contatti avanzati. Include fino a 10 pagine diverse e gestione dei
+                                contenuti.</p>
+                            <div class="card-price">€ 39 al mese</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5H5.21L4.27,2H1M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z" />
+                                </svg>
+                            </div>
+                            <h3>E-Commerce</h3>
+                            <p>Negozio online completo con carrello, pagamenti sicuri, gestione magazzino e dashboard
+                                amministrativa. Pronto per vendere!</p>
+                            <div class="card-price">€ 59 al mese</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="section" style="background:url(./assets/wallpaper-purple.png)no-repeat center center fixed; 
+        -webkit-background-size: cover;
+        -moz-background-size: cover;
+        -o-background-size: cover;
+        background-size: cover;">>
+            <div class="container" style="background-color: #0006;
+  border-radius: 20px;
+  padding: 2rem;">
+                <div class="section-content">
+                    <h2 class="section-title">I Nostri Progetti</h2>
+                    <div class="cards-container">
+
+                        <div class="portfolio-card">
+                            <div class="portfolio-image">
+                                <h3>Villa turistica</h3>
+                            </div>
+                            <div class="portfolio-content">
+                                <h3>Villa Sionne</h3>
+                                <p>Sito web in inglese per villa turistica in Val D'Orcia con galleria immagini,
+                                    galleria del territorio, link per social e piattaforme,
+                                    mappa di come trovarlo e
+                                    grafica.
+                                </p>
+                                <span class="portfolio-tag">Turismo</span>
+                            </div>
+                        </div>
+
+                        <div class="portfolio-card">
+                            <div class="portfolio-image">
+                                Festival
+                            </div>
+                            <div class="portfolio-content">
+                                <h3>Tria Turris</h3>
+                                <p>Sito web per festival medioevale della città di Chiusi, completo di galleria
+                                    immagini, mappa di come trovarlo,
+                                    storia della festa e contatti.</p>
+                                <span class="portfolio-tag">Feste</span>
+                            </div>
+                        </div>
+
+                        <div class="portfolio-card">
+                            <div class="portfolio-image">
+                                Villa turistica
+                            </div>
+                            <div class="portfolio-content">
+                                <h3>Villa Isolotto</h3>
+                                <p>Sito web in inglese per villa turistica sul mare in Toscana, con galleria, social,
+                                    informazioni, mappa e contatti.</p>
+                                <span class="portfolio-tag">Turismo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="section">
+            <div class="container">
+                <div class="section-content">
+                    <h2 class="section-title">Il Nostro Team</h2>
+                    <div class="cards-container">
+                        <div class="team-card">
+                            <div class="team-avatar">
+                                <img class="img-profile" src="./assets/foto-profilo-peter.png" alt="Peter De Magistris">
+                            </div>
+                            <h3>Peter De Magistris</h3>
+                            <div class="team-role">Sales Manager & Fondatore</div>
+                            <p>5+ anni di esperienza nel digital marketing e nello sviluppo web. Esperto in strategie
+                                di crescita per PMI e trasformazione digitale.</p>
+                        </div>
+
+                        <div class="team-card">
+                            <div class="team-avatar">
+                                <img class="img-profile" src="./assets/foto-profilo-ermano.png" alt="Ermano Buikis">
+                            </div>
+                            <h3>Ermano Buikis</h3>
+                            <div class="team-role">Web Developer & Fondatore</div>
+                            <p>Sviluppatore web con laurea scientifica e certificazioni in software engineering, con una
+                                vasta collezione di progetti personali open source.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contatti Section -->
+        <section id="contatti" class="section">
+            <div class=" container">
+                <div class="section-content">
+                    <h2 class="section-title">Dove Trovarci</h2>
+
+                    <div id="map">
+
+                        <style>
+                            .osm_canvas {
+                                overflow: hidden;
+                                background: none !important;
+                                height: 560px;
+                                width: 820px;
+                            }
+
+                            .mapouter {
+                                position: relative;
+                                text-align: center;
+                                /* Cambiato da right a center */
+                                height: 560px;
+                                width: 820px;
+                                margin: 0 auto;
+                                /* Aggiunto per centrare */
+                            }
+                        </style>
+
+
+                        <div class="mapouter">
+                            <div class="osm_canvas"><iframe width="820" height="560" id="osm_canvas"
+                                    style="border-radius: 35px;" src="about:blank" frameborder="0" scrolling="no"
+                                    marginheight="0" marginwidth="0"></iframe>
+                                <script>document.getElementById('osm_canvas').contentDocument.write('<link rel = "stylesheet" href = "https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.min.css" />'); document.getElementById('osm_canvas').contentDocument.write('<script src = "https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.min.js"><\/script>'); document.getElementById('osm_canvas').contentDocument.write('<div id ="osm-map" style = "width:820px; height:560px;"></div>'); document.getElementById('osm_canvas').contentDocument.write('<script>var mapOptions={center:[43.0165150, 11.9477359],zoom:10,attributionControl: true}; var map = new L.map("osm-map", mapOptions); map.attributionControl.setPrefix(\'&copy; <a target="_blank" href="https://www.openstreetmap.org/copyright" rel="nofollow noopener noreferrer"></a>\'); var layer = new L.TileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png");map.addLayer(layer);let marker = new L.Marker([43.0165150, 11.9477359]);marker.addTo(map).bindPopup("<b>⭐ Etruria Digitale</b>"); marker.on(\'mouseover\',function(ev) {marker.openPopup();});<\/script>'); document.getElementById('osm_canvas').contentDocument.close();</script>
+                                <a href="https://www.alarm-clock.net/">online alarm clock</a><br><a
+                                    href="https://www.alltopplaces.com"></a><br>
+                                <style>
+                                    .mapouter {
+                                        position: relative;
+                                        text-align: right;
+                                        height: 560px;
+                                        width: 820px;
+                                    }
+                                </style><a href="https://www.mapembed.net/openstreetmap">openstreetmap satellite map</a>
+                                <style>
+                                    .osm_canvas {
+                                        overflow: hidden;
+                                        background: none !important;
+                                        height: 560px;
+                                        width: 820px;
+                                    }
+                                </style>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+
+                    <h2 class="section-title" style="margin-top:4rem">Contattaci</h2>
+
+
+
+
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M20,8L12,13L4,8V6L12,11L20,6M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z" />
+                                </svg>
+                            </div>
+                            <div class="contact-text">info@digitaly.it</div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+                                </svg>
+                            </div>
+                            <div class="contact-text">+39 392 1234567</div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/digitaly.it" class="social-icon" target="_blank">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/digitaly.it" class="social-icon" target="_blank">
+                            <svg viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Menu mobile toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        const hamburger = document.querySelector('.hamburger');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Chiudi il menu quando si clicca su un link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling per i link interni
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Chiudi il menu mobile quando si clicca fuori
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('nav')) {
+                navLinks.classList.remove('active');
+                mobileMenu.classList.remove('active');
+            }
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(10, 10, 10, 0.98)';
+            } else {
+                header.style.background = 'rgba(10, 10, 10, 0.95)';
+            }
+        });
+
+        // Animazione cards al scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        // Osserva tutte le cards
+        document.querySelectorAll('.card, .portfolio-card, .team-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+
+</html>

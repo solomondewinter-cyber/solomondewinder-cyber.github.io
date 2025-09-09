@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etruria Digitale - Digitalizzazione per PMI</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <style>
+        /* Importa i font da Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+        /* Font per il corpo del testo */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        /* Font per titoli e heading */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .logo,
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+
+        /* Font per codice e dettagli tecnici */
+        .code,
+        .technical,
+        pre,
+        code {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-weight: 400;
+        }
+
+        /* Font per prezzi e call-to-action */
+        .card-price,
+        .cta-button {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Font per navigazione */
+        .nav-links a {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+    </style>
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">
+                <svg class="italy-logo" viewBox="0 0 100 120">
+                    <img class="logo-estetics" src="./assets/logo.png" alt="">
+
+                </svg>
+                Etruria Digitale
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#servizi">Siti Web</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#contatti">Contatti</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <div class="hamburger"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section">
+            <div class="container">
+                <div class="hero">
+                    <h1>Digitalizziamo il tuo Business</h1>
+                    <p>Aiutiamo le piccole e medie imprese italiane a crescere nel mondo digitale con soluzioni
+                        innovative e costi contenuti</p>
+                    <a href="#servizi" class="cta-button">Scopri i nostri servizi</a>
+
+                    <div class="cards-container">
+
+
+                        <div class="card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.9 13.96,13.5 11.76,12.97C9.64,12.44 7,11.78 7,9C7,7.21 8.47,5.69 10.5,5.18V3H13.5V5.18C15.53,5.69 17,7.21 17,9H15C15,7.92 13.63,7 12,7C10.37,7 9,7.92 9,9C9,10.1 10.04,10.5 12.24,11.03C14.36,11.56 17,12.22 17,15C17,16.79 15.53,18.31 13.5,18.82V21H10.5V18.82C8.47,18.31 7,16.79 7,15Z" />
+                                </svg>
+                            </div>
+                            <h3>Siti Web e Grafica</h3>
+                            <p>Creiamo la tua presenza digitale attraverso la costruzione di un sito grafico per
+                                presentare il tuo business online.</p>
+                        </div>
+
+
+                        <div class="card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 1H9V3H13.5L19.5 9M21 11C19.9 11 19 11.9 19 13V16L17 14H11V19H17L19 17V20C19 21.1 19.9 22 21 22S23 21.1 23 20V13C23 11.9 22.1 11 21 11ZM5 11V13H11V11H5ZM9 18H7V20H9V18ZM5 15V17H11V15H5Z" />
+                                </svg>
+                            </div>
+                            <h3>Consulenza Digitale</h3>
+                            <p>Analizziamo il tuo business e creiamo la strategia digitale perfetta per la tua crescita.
+                            </p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z" />
+                                </svg>
+                            </div>
+                            <h3>Orientati alla Crescita</h3>
+                            <p>Le nostre soluzioni digitali aumentano la visibilità online e generano nuovi clienti per
+                                la tua azienda.</p>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M7,15H9C9,16.08 10.37,17 12,17C13.63,17 15,16.08 15,15C15,13.9 13.96,13.5 11.76,12.97C9.64,12.44 7,11.78 7,9C7,7.21 8.47,5.69 10.5,5.18V3H13.5V5.18C15.53,5.69 17,7.21 17,9H15C15,7.92 13.63,7 12,7C10.37,7 9,7.92 9,9C9,10.1 10.04,10.5 12.24,11.03C14.36,11.56 17,12.22 17,15C17,16.79 15.53,18.31 13.5,18.82V21H10.5V18.82C8.47,18.31 7,16.79 7,15Z" />
+                                </svg>
+                            </div>
+                            <h3>Prezzi Accessibili</h3>
+                            <p>Soluzioni digitali professionali a prezzi contenuti, pensate specificatamente per le PMI
+                                italiane.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Servizi Section -->
+        <section id="servizi" class="section">
+            <div class="container">
+                <div class="section-content">
+                    <h2 class="section-title">I Nostri Siti Web</h2>
+                    <div class="cards-container">
+                        <div class="card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12,2A3,3 0 0,1 15,5V11A3,3 0 0,1 12,14A3,3 0 0,1 9,11V5A3,3 0 0,1 12,2M19,11C19,14.53 16.39,17.44 13,17.93V21H11V17.93C7.61,17.44 5,14.53 5,11H7A5,5 0 0,0 12,16A5,5 0 0,0 17,11H19Z" />
+                                </svg>
+                            </div>
+                            <h3>Sito Web Basic</h3>
+                            <p>Sito vetrina responsive fino a 3 pagine web, ottimizzato per mobile e motori di ricerca.
+                                Perfetto per iniziare la tua presenza online.</p>
+                            <div class="card-price">€ 29 al mese</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4V6A6,6 0 0,1 18,12A6,6 0 0,1 12,18V20A8,8 0 0,0 20,12A8,8 0 0,0 12,4Z" />
+                                </svg>
+                            </div>
+                            <h3>Sito Web Professional</h3>
+                            <p>Sito completo con blog, gallerie immagini e integrazione social
+                                media e form contatti avanzati. Include fino a 10 \pagine diverse e gestione dei
+                                contenuti.</p>
+                            <div class="card-price">€ 39 al mese</div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5H5.21L4.27,2H1M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z" />
+                                </svg>
+                            </div>
+                            <h3>E-Commerce</h3>
+                            <p>Negozio online completo con carrello, pagamenti sicuri, gestione magazzino e dashboard
+                                amministrativa. Pronto per vendere!</p>
+                            <div class="card-price">€ 59 al mese</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="section">
+            <div class="container">
+                <div class="section-content">
+                    <h2 class="section-title">I Nostri Progetti</h2>
+                    <div class="cards-container">
+
+                        <div class="portfolio-card">
+                            <div class="portfolio-image">
+                                <h3>Villa turistica</h3>
+                            </div>
+                            <div class="portfolio-content">
+                                <h3> Villa Sionne</h3>
+                                <p>Sito web in inglese per villa turistica in Val D'Orcia con galleria immagini,
+                                    galleria del territorio, link per social e piattaforme,
+                                    mappa di come trovarlo e
+                                    grafica.
+                                </p>
+                                <span class="portfolio-tag">Turismo</span>
+                            </div>
+                        </div>
+
+                        <div class="portfolio-card">
+                            <div class="portfolio-image">
+                                Festival
+                            </div>
+                            <div class="portfolio-content">
+                                <h3>Tria Turris</h3>
+                                <p>Sito web per festival medioevale della città di Chiusi, completo di galleria
+                                    immagini, mappa di come trovarlo,
+                                    storia della festa e contatti.</p>
+                                <span class="portfolio-tag">Feste</span>
+                            </div>
+                        </div>
+
+                        <div class="portfolio-card">
+                            <div class="portfolio-image">
+                                Villa turistica
+                            </div>
+                            <div class="portfolio-content">
+                                <h3>Villa Isolotto</h3>
+                                <p>Sito web in inglese per villa turistica sul mare in Toscana, con galleria, social,
+                                    informazioni, mappa e contatti.</p>
+                                <span class="portfolio-tag">Turismo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="section">
+            <div class="container">
+                <div class="section-content">
+                    <h2 class="section-title">Il Nostro Team</h2>
+                    <div class="cards-container">
+                        <div class="team-card">
+                            <div class="team-avatar"><img class="img-profile" src="./assets/foto-profilo-peter.png">
+                            </div>
+                            <h3>Peter De Magistris</h3>
+                            <div class="team-role"> Sales Manager & Fondatore</div>
+                            <p>5+ anni di esperienza nel digital marketing e nello sviluppo web. Esperto in strategie
+                                di crescita per PMI e trasformazione digitale.</p>
+                        </div>
+
+                        <div class="team-card">
+                            <div class="team-avatar"><img class="img-profile" src="./assets/foto-profilo-ermano.png"
+                                    style="max-width: 130px;"></div>
+                            <h3>Ermano Buikis</h3>
+                            <div class="team-role"> Web Developer & Fondatore</div>
+                            <p>Sviluppatore web con laurea scientifica e certificazioni in software engineering, con una
+                                vasta collezione di progetti personali open source.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contatti Section -->
+        <section id="contatti" class="section">
+            <div class="container">
+                <div class="section-content">
+                    <h2 class="section-title">Contattaci</h2>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M20,8L12,13L4,8V6L12,11L20,6M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z" />
+                                </svg>
+                            </div>
+                            <div class="contact-text">info@digitaly.it</div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+                                </svg>
+                            </div>
+                            <div class="contact-text">+39 392 1234567</div>
+                        </div>
+
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/digitaly.it" class="social-icon" target="_blank">
+                                <svg viewBox="0 0 24 24">
+                                    <path
+                                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.instagram.com/digitaly.it" class="social-icon" target="_blank">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M
